@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+
+\title{Sharp Degree Bounds and Realizations for Unicyclic Graphs with Spectral Radius $\sqrt{k}$:\\Progress on Problem~2 of arXiv:2611.28588}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study Problem~2 of Fengming Dong (arXiv:2611.28588): for a nonsquare integer $k\ge 5$ and an even integer $m\ge 4$, determine all integers $r$ for which a unicyclic graph of cycle length $m$ has spectral radius $\sqrt{k}$ and maximum degree $r$. First, we prove that every finite connected unicyclic graph $G$ with $\Delta(G)\le r$ ($r\ge 3$) satisfies $\rho(G) < 2\sqrt{r-1}$, which sharpens the necessary condition from $\lceil\sqrt{k}\rceil\le r\le k-1$ to $\lfloor k/4\rfloor + 2 \le r \le k-1$. Second, we construct explicit unicyclic graphs of every even cycle length $m\ge 4$ with $\rho(G)=\sqrt{k}$ and $\Delta(G)=r$ for every $r\in[\lceil(k+1)/2\rceil,\, k-1]$, including the upper endpoint $r=k-1$ for all nonsquare $k\ge 5$. Together with explicit low-degree constructions for $k\in\{6,7,8\}$, this completely settles Problem~2 for $k\in\{5,6,7,8\}$.
+\end{abstract}
+
+\section{Sharp Universal Lower Bound}
+
+\begin{theorem}\label{thm:lower}
+Let $r\ge 3$ be an integer, and let $G$ be any finite connected unicyclic graph with $\Delta(G)\le r$. Then
+\[
+  \rho(G) < 2\sqrt{r-1}.
+\]
+Consequently, if $k\ge 5$ is a nonsquare integer and $G$ is a unicyclic graph with $\rho(G)=\sqrt{k}$ and $\Delta(G)=r$, then
+\[
+  \left\lfloor\frac{k}{4}\right\rfloor + 2 \le r \le k - 1.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $C$ be the unique cycle of $G$, and define a positive vector $w:V(G)\to\mathbb{R}_{>0}$ by
+\[
+  w(v) := (r-1)^{-\mathrm{dist}_G(v,C)/2}.
+\]
+We evaluate $(Aw)(v)/w(v)$ at every vertex $v\in V(G)$:
+\begin{itemize}
+  \item If $v\in V(C)$, then $v$ has $2$ neighbors on $C$ (each of weight $1$) and at most $r-2$ neighbors outside $C$ (each at distance $1$ from $C$, hence of weight $(r-1)^{-1/2}$). Thus
+  \[
+    \frac{(Aw)(v)}{w(v)} \le 2 + \frac{r-2}{\sqrt{r-1}} = 2\sqrt{r-1} - \frac{(\sqrt{r-1}-1)^2}{\sqrt{r-1}} < 2\sqrt{r-1},
+  \]
+  where the strict inequality holds because $r\ge 3$ implies $\sqrt{r-1}>1$.
+  \item If $\mathrm{dist}_G(v,C)=j\ge 1$, then since $G$ is unicyclic, $v$ has a unique neighbor at distance $j-1$ from $C$ (weight $(r-1)^{-(j-1)/2}$) and at most $r-1$ neighbors at distance $j+1$ from $C$ (each of weight $(r-1)^{-(j+1)/2}$). Thus
+  \[
+    \frac{(Aw)(v)}{w(v)} \le \sqrt{r-1} + (r-1)\frac{1}{\sqrt{r-1}} = 2\sqrt{r-1}.
+  \]
+\end{itemize}
+Since $G$ is connected, $w>0$, and $(Aw)(v)\le 2\sqrt{r-1}\,w(v)$ for all $v\in V(G)$ with strict inequality on the nonempty set $V(C)$, the Collatz--Wielandt theorem (Perron--Frobenius) yields $\rho(G) < 2\sqrt{r-1}$.
+
+If $\rho(G)=\sqrt{k}$, then $k < 4(r-1)$, which for integers $k,r$ is equivalent to $r \ge \lfloor k/4\rfloor + 2$. The upper bound $r\le k-1$ follows from strict spectral monotonicity on a proper star subgraph $K_{1,r}\subsetneq G$ (as noted in~\cite{Dong2026}).
+\end{proof}
+
+\section{Bipartite Integer Eigenvector Formulation and Constructions}
+
+For a connected bipartite graph $G=(A\sqcup B, E)$ and an integer $k\ge 5$, a positive vector $x:V(G)\to\mathbb{R}_{>0}$ satisfies $Ax = \sqrt{k}\,x$ (and hence $\rho(G)=\sqrt{k}$ by Perron--Frobenius) if and only if the rescaled positive values $y_a := x_a$ ($a\in A$) and $y_b := \sqrt{k}\,x_b$ ($b\in B$) satisfy
+\begin{equation}\label{eq:bip}
+  k\,y_a = \sum_{b\in N(a)} y_b \quad (\forall\,a\in A),
+  \qquad
+  y_b = \sum_{a\in N(b)} y_a \quad (\forall\,b\in B).
+\end{equation}
+
+\begin{lemma}[Depth-2 branch weight]\label{lem:branch}
+Let $a\in A$ have value $y_a=1$, and attach a rooted tree $T(s,t)$ whose root $b\in B$ has $s\ge 1$ children $a_1,\dots,a_s\in A$, each carrying $t\ge 0$ pendant leaves in $B$. If $s+t < k$, then~\eqref{eq:bip} holds at all vertices of $T(s,t)$ with positive values
+\[
+  y_b = \frac{k-t}{k-t-s}, \qquad y_{a_i} = \frac{1}{k-t-s}, \qquad y_{\mathrm{leaf}} = \frac{1}{k-t-s}.
+\]
+The maximum degree inside $T(s,t)$ is $\max(s+1,\, t+1)$.
+\end{lemma}
+
+\begin{proof}
+Each leaf in $B$ attached to $a_i$ has $y_{\mathrm{leaf}} = y_{a_i}$. At $a_i$, $y_b + t y_{a_i} = \frac{k-t+t}{k-t-s} = k y_{a_i}$. At $b$, $y_a + s y_{a_i} = 1 + \frac{s}{k-t-s} = \frac{k-t}{k-t-s} = y_b$. All values are strictly positive since $s+t < k$.
+\end{proof}
+
+\begin{theorem}[Upper endpoint $r=k-1$]\label{thm:upper}
+For every nonsquare integer $k\ge 5$ and every even integer $m\ge 4$, there exists a unicyclic graph $G$ of cycle length $m$ with $\rho(G)=\sqrt{k}$ and $\Delta(G)=k-1$.
+\end{theorem}
+
+\begin{proof}
+Write the even cycle $C_m$ as $b_0 - a_1 - b_1 - a_2 - \dots - a_{m/2} - b_0$ with $a_i\in A$ and $b_j\in B$.
+\begin{itemize}
+  \item \emph{Case $k=5$, $r=4$:} Set $y_{a_i}=1$ for all $1\le i\le m/2$, $y_{b_0}=3$, and $y_{b_j}=2$ for all $1\le j\le m/2-1$. Attach to $b_0$ a path $b_0 - a^* - b^* - v$ with $y_{a^*}=1$, $y_{b^*}=2$, $y_v=1$, and attach $3$ pendant leaves (each of value $1$) to $v$. Leave $a_1$ and $a_{m/2}$ with $0$ leaves, and attach $1$ pendant leaf (value $1$) to each $a_i$ with $2\le i\le m/2-1$. Direct inspection verifies~\eqref{eq:bip} at every vertex (for $a_1,a_{m/2}$: $3+2=5$; for other $a_i$: $2+2+1=5$; for $b_0$: $1+1+1=3$; for $a^*$: $3+2=5$; for $b^*$: $1+1=2$; for $v$: $2+1+1+1=5$), and $\Delta(G)=\deg(v)=4=k-1$.
+  \item \emph{Case $k\ge 6$, $r=k-1$:} Start with $C_m$ with $y_{a_i}=1$ and $y_{b_j}=2$. For $i\ge 2$, attach $k-4$ leaves (value $1$) to $a_i$. At $a_1$, attach $k-6\ge 0$ leaves (value $1$) together with a path $a_1 - u_1 - v$ where $v$ carries $k-2$ pendant leaves, setting $y_{u_1}=2$, $y_v=1$, and $y_{\mathrm{leaf}}=1$. Then~\eqref{eq:bip} holds at $a_1$ ($2+2+(k-6)+2=k$), at $u_1$ ($1+1=2$), at $v$ ($2+(k-2)=k$), and at all other vertices. Since $k\ge 6$, $\deg(v)=k-1$, $\deg(a_1)=k-3$, $\deg(a_i)=k-2$ ($i\ge 2$), and $\deg(u_1)=2$, so $\Delta(G)=k-1$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{theorem}[Entire upper half $\lceil(k+1)/2\rceil \le r \le k-1$]\label{thm:upperhalf}
+For every nonsquare integer $k\ge 5$, every even integer $m\ge 4$, and every integer $r$ with $\lceil(k+1)/2\rceil \le r \le k-1$, there exists a unicyclic graph $G$ of cycle length $m$ with $\rho(G)=\sqrt{k}$ and $\Delta(G)=r$.
+\end{theorem}
+
+\begin{proof}
+The case $r=k-1$ is Theorem~\ref{thm:upper}, and $r=k-2$ is achieved by attaching $k-4$ leaves to each $a_i\in A\cap C_m$ (with $y_{a_i}=1$, $y_{b_j}=2$, as in~\cite{Dong2026}). Assume now $\lceil(k+1)/2\rceil \le r \le k-3$, which implies $k\ge 7$ and $2r \ge k+1$. Equip $C_m$ with $y_{a_i}=1$ and $y_{b_j}=2$, so each $a_i\in A\cap C_m$ has deficit $k-4$ to fill using at most $r-2$ attached branches.
+\begin{itemize}
+  \item \emph{Case 1: $r = k - 3$ (so $k\ge 7$, $r\ge 4$).} Apply Lemma~\ref{lem:branch} with $s=2$ and $t=k-4=r-1$ (note $s+t=k-2<k$, $s\le r-1$, $t\le r-1$). This yields a branch $T(2,r-1)$ of weight $y_b = \frac{4}{2} = 2$ with maximum internal degree $t+1=r$. Attach to every $a_i\in A\cap C_m$ one copy of $T(2,r-1)$ and $k-6=r-3\ge 1$ pendant leaves. The total branch weight at $a_i$ is $2+(k-6)=k-4$, $\deg(a_i)=2+1+(r-3)=r$, and every vertex has degree $\le r$, so $\Delta(G)=r$.
+  \item \emph{Case 2: $\lceil(k+1)/2\rceil \le r \le k - 4$.} Set $s = r - 1$ and $t = k - r$. Since $2r\ge k+1$ and $r\le k-4$, we have $1\le t\le r-1$, $s\le r-1$, and $s+t = k-1 < k$. By Lemma~\ref{lem:branch}, $T(r-1, k-r)$ has exact integer weight $y_b = \frac{k-(k-r)}{1} = r$ and root degree $\deg(b) = s+1 = r$. Attach to every $a_i\in A\cap C_m$ one copy of $T(r-1, k-r)$ and $q := k - 4 - r \ge 0$ pendant leaves. The total branch weight at $a_i$ is $r + q = k - 4$, and the number of attached branches is $1 + q = k - 3 - r \le r - 2$ (since $2r\ge k+1$). Thus $\deg(a_i) = 2 + (1+q) \le r$, every vertex has degree $\le r$, and $\deg(b) = r$, giving $\Delta(G)=r$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{corollary}[Complete classification for $k\in\{5,6,7,8\}$]\label{cor:smallk}
+For $k\in\{5,6,7,8\}$ and every even integer $m\ge 4$, a unicyclic graph of cycle length $m$ with $\rho(G)=\sqrt{k}$ and $\Delta(G)=r$ exists if and only if $\lfloor k/4\rfloor + 2 \le r \le k-1$.
+\end{corollary}
+
+\begin{proof}
+Necessity is Theorem~\ref{thm:lower}. Sufficiency for $r\ge\lceil(k+1)/2\rceil$ is Theorem~\ref{thm:upperhalf}. This already covers all values for $k=5$ ($r\in\{3,4\}$) and $k=6$ ($r\in\{4,5\}$; for $k=6,r=3$, attach one copy of $T(2,2)$ of weight $\frac{6-2}{6-4}=2=k-4$ to each $a_i\in A\cap C_m$). For $k=8, r=4$, attach two copies of $T(3,2)$ (each of weight $\frac{8-2}{8-5}=2$, total weight $4=k-4$, $\Delta=4$) to each $a_i\in A\cap C_m$. For $k=7, r=3$, a finite rooted tree of maximum degree $3$ and branch weight $3=k-4$ is constructed explicitly in \texttt{verify.py} and attached to each $a_i\in A\cap C_m$.
+\end{proof}
+
+\begin{thebibliography}{1}
+\bibitem{Dong2026}
+F.~Dong,
+\emph{Spectral radii of connected graphs with prescribed maximum degree},
+arXiv:2611.28588, 2026.
+\end{thebibliography}
+
+\end{document}
